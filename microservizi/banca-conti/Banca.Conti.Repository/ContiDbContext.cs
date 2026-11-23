@@ -63,10 +63,6 @@ public class ContiDbContext : DbContext
                 .HasPrecision(18, 2)
                 .IsRequired();
 
-            entity.Property(e => e.Stato)
-                .HasMaxLength(20)
-                .IsRequired();
-
             entity.Property(e => e.CodiceFiscaleCliente)
                 .HasMaxLength(16)
                 .IsRequired();
