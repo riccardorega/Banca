@@ -1,0 +1,31 @@
+## Visual Studio / .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## JetBrains / Rider
+.idea/
+
+## VS Code
+.vscode/
+
+## Docker
+.dockerignore
+
+## OS generated files
+[Tt]humbs.db
+[Ee]hthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.Zone.Identifier
+
+## SQL Server local / temporary
+*.mdf
+*.ldf
+
+## Local logs
+*.log

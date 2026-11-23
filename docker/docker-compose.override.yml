@@ -1,0 +1,9 @@
+# docker-compose.override.yml
+# File di override per l'ambiente di sviluppo locale (Visual Studio / Docker Compose)
+# Verrà esteso nei moduli successivi per l'override di porte, volumi dei certificati HTTPS
+# e variabili d'ambiente per i container dei microservizi.
+
+services:
+  # In futuro qui verranno aggiunti gli override per:
+  # - banca.conti.api
+  # - banca.transazioni.api
