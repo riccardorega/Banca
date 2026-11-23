@@ -1,0 +1,363 @@
+C:\Users\regal\Desktop\es
+     2 ├───docker
+     3 │   │   docker-compose.override.yml
+     4 │   │   docker-compose.yml
+     5 │   │
+     6 │   └───config
+     7 │           unipr-anagrafiche-appsettings.json
+     8 │           unipr-imu-appsettings.json
+     9 │           unipr-pagamenti-appsettings.json
+    10 │
+    11 ├───librerie
+    12 │   └───Utility.Kafka.2025
+    13 │       │   .gitattributes
+    14 │       │   .gitignore
+    15 │       │   NuGet.config
+    16 │       │   Utility.Kafka.2025.sln
+    17 │       │
+    18 │       └───Utility.Kafka.2025
+    19 │           │   README.md
+    20 │           │   Utility.Kafka.2025.csproj
+    21 │           │
+    22 │           ├───Abstractions
+    23 │           │   ├───Clients
+    24 │           │   │       IAdministatorClient.cs
+    25 │           │   │       IConsumerClient.cs
+    26 │           │   │       IProducerClient.cs
+    27 │           │   │
+    28 │           │   └───MessageHandlers
+    29 │           │           IMessageHandler.cs
+    30 │           │           IMessageHandlerFactory.cs
+    31 │           │
+    32 │           ├───bin
+    33 │           │   ├───Debug
+    34 │           │   │   └───net9.0
+    35 │           │   └───Release
+    36 │           │       │   Utility.Kafka.2025.2.0.2.nupkg
+    37 │           │       │
+    38 │           │       └───net9.0
+    39 │           │               Utility.Kafka.2025.deps.json
+    40 │           │               Utility.Kafka.2025.dll
+    41 │           │               Utility.Kafka.2025.pdb
+    42 │           │
+    43 │           ├───Clients
+    44 │           │       AdministatorClient.cs
+    45 │           │       ConsumerClient.cs
+    46 │           │       ProducerClient.cs
+    47 │           │
+    48 │           ├───Constants
+    49 │           │       Operations.cs
+    50 │           │
+    51 │           ├───DependencyInjection
+    52 │           │       KafkaExtensions.cs
+    53 │           │       KafkaOptionExtension.cs
+    54 │           │
+    55 │           ├───Exceptions
+    56 │           │       MessageException.cs
+    57 │           │       MessageHandlerException.cs
+    58 │           │
+    59 │           ├───MessageHandlers
+    60 │           │       AbstractOperationMessageHandler.cs
+    61 │           │
+    62 │           ├───Messages
+    63 │           │       OperationMessage.cs
+    64 │           │
+    65 │           ├───obj
+    66 │           │   │   project.assets.json
+    67 │           │   │   project.nuget.cache
+    68 │           │   │   Utility.Kafka.2025.csproj.nuget.dgspec.json
+    69 │           │   │   Utility.Kafka.2025.csproj.nuget.g.props
+    70 │           │   │   Utility.Kafka.2025.csproj.nuget.g.targets
+    71 │           │   │
+    72 │           │   ├───Debug
+    73 │           │   │   └───net9.0
+    74 │           │   │       │   .NETCoreApp,Version=v9.0.AssemblyAttributes.cs
+    75 │           │   │       │   Utility.Kafka.2025.AssemblyInfo.cs
+    76 │           │   │       │   Utility.Kafka.2025.AssemblyInfoInputs.cache
+    77 │           │   │       │   Utility.Kafka.2025.assets.cache
+    78 │           │   │       │   Utility.Kafka.2025.csproj.AssemblyReference.cache
+    79 │           │   │       │   Utility.Kafka.2025.GeneratedMSBuildEditorConfig.editorconfig
+    80 │           │   │       │   Utility.Kafka.2025.GlobalUsings.g.cs
+    81 │           │   │       │
+    82 │           │   │       ├───ref
+    83 │           │   │       └───refint
+    84 │           │   └───Release
+    85 │           │       │   Utility.Kafka.2025.2.0.2.nuspec
+    86 │           │       │
+    87 │           │       └───net9.0
+    88 │           │           │   .NETCoreApp,Version=v9.0.AssemblyAttributes.cs
+    89 │           │           │   Utility.Kafka.2025.AssemblyInfo.cs
+    90 │           │           │   Utility.Kafka.2025.AssemblyInfoInputs.cache
+    91 │           │           │   Utility.Kafka.2025.assets.cache
+    92 │           │           │   Utility.Kafka.2025.csproj.AssemblyReference.cache
+    93 │           │           │   Utility.Kafka.2025.csproj.CoreCompileInputs.cache
+    94 │           │           │   Utility.Kafka.2025.csproj.FileListAbsolute.txt
+    95 │           │           │   Utility.Kafka.2025.dll
+    96 │           │           │   Utility.Kafka.2025.GeneratedMSBuildEditorConfig.editorconfig
+    97 │           │           │   Utility.Kafka.2025.GlobalUsings.g.cs
+    98 │           │           │   Utility.Kafka.2025.pdb
+    99 │           │           │
+   100 │           │           ├───ref
+   101 │           │           │       Utility.Kafka.2025.dll
+   102 │           │           │
+   103 │           │           └───refint
+   104 │           │                   Utility.Kafka.2025.dll
+   105 │           │
+   106 │           └───Services
+   107 │                   AbstractProducerService.cs
+   108 │                   AbstractProducerServiceWithSubscription.cs
+   109 │                   ConsumerService.cs
+   110 │
+   111 └───microservizi
+   112     ├───unipr-anagrafiche
+   113     │   │   .dockerignore
+   114     │   │   .gitignore
+   115     │   │   NuGet.config
+   116     │   │   Unipr.Anagrafiche.sln
+   117     │   │
+   118     │   ├───.nupkgs
+   119     │   │       Unipr.Anagrafiche.ClientHttp.5.0.2.nupkg
+   120     │   │       Unipr.Anagrafiche.Shared.5.0.2.nupkg
+   121     │   │       Unipr.Imu.ClientHttp.5.0.0.nupkg
+   122     │   │       Unipr.Imu.Shared.5.0.0.nupkg
+   123     │   │       Unipr.Pagamenti.ClientHttp.5.0.2.nupkg
+   124     │   │       Unipr.Pagamenti.Shared.5.0.2.nupkg
+   125     │   │       Utility.Kafka.2025.2.0.1.nupkg
+   126     │   │       Utility.Kafka.2025.2.0.2.nupkg
+   127     │   │
+   128     │   ├───Unipr.Anagrafiche.Api
+   129     │   │   │   Anagrafiche.Api.http
+   130     │   │   │   appsettings.Development.json
+   131     │   │   │   appsettings.json
+   132     │   │   │   Dockerfile
+   133     │   │   │   Program.cs
+   134     │   │   │   Unipr.Anagrafiche.Api.csproj
+   135     │   │   │   Unipr.Anagrafiche.Api.csproj.user
+   136     │   │   │
+   137     │   │   ├───Controllers
+   138     │   │   │       SoggettoController.cs
+   139     │   │   │
+   140     │   │   ├───Migrations
+   141     │   │   │       20231213111917_FirstMigration.cs
+   142     │   │   │       20231213111917_FirstMigration.Designer.cs
+   143     │   │   │       20231214134449_TestMigration.cs
+   144     │   │   │       20231214134449_TestMigration.Designer.cs
+   145     │   │   │       AnagraficheDbContextModelSnapshot.cs
+   146     │   │   │
+   147     │   │   └───Properties
+   148     │   │           launchSettings.json
+   149     │   │
+   150     │   ├───Unipr.Anagrafiche.Business
+   151     │   │   │   Business.cs
+   152     │   │   │   Unipr.Anagrafiche.Business.csproj
+   153     │   │   │
+   154     │   │   └───Abstraction
+   155     │   │           IBusiness.cs
+   156     │   │
+   157     │   ├───Unipr.Anagrafiche.ClientHttp
+   158     │   │   │   ClientHttp.cs
+   159     │   │   │   README.md
+   160     │   │   │   Unipr.Anagrafiche.ClientHttp.csproj
+   161     │   │   │
+   162     │   │   ├───Abstraction
+   163     │   │   │       IClientHttp.cs
+   164     │   │   │
+   165     │   │   └───DependencyInjection
+   166     │   │           UniprAnagraficheClientExtensions.cs
+   167     │   │           UniprAnagraficheClientOptions.cs
+   168     │   │
+   169     │   ├───Unipr.Anagrafiche.Repository
+   170     │   │   │   AnagraficheDbContext.cs
+   171     │   │   │   Repository.cs
+   172     │   │   │   Unipr.Anagrafiche.Repository.csproj
+   173     │   │   │
+   174     │   │   ├───Abstraction
+   175     │   │   │       IRepository.cs
+   176     │   │   │
+   177     │   │   └───Model
+   178     │   │           Recapito.cs
+   179     │   │           Soggetto.cs
+   180     │   │
+   181     │   └───Unipr.Anagrafiche.Shared
+   182     │           README.md
+   183     │           SoggettoDto.cs
+   184     │           Unipr.Anagrafiche.Shared.csproj
+   185     │
+   186     ├───unipr-imu
+   187     │   │   .dockerignore
+   188     │   │   .gitignore
+   189     │   │   NuGet.config
+   190     │   │   Unipr.Imu.sln
+   191     │   │
+   192     │   ├───.nupkgs
+   193     │   │       Unipr.Anagrafiche.ClientHttp.5.0.2.nupkg
+   194     │   │       Unipr.Anagrafiche.Shared.5.0.2.nupkg
+   195     │   │       Unipr.Imu.ClientHttp.5.0.0.nupkg
+   196     │   │       Unipr.Imu.Shared.5.0.0.nupkg
+   197     │   │       Unipr.Pagamenti.ClientHttp.5.0.2.nupkg
+   198     │   │       Unipr.Pagamenti.Shared.5.0.2.nupkg
+   199     │   │       Utility.Kafka.2025.2.0.1.nupkg
+   200     │   │       Utility.Kafka.2025.2.0.2.nupkg
+   201     │   │
+   202     │   ├───Unipr.Imu.Api
+   203     │   │   │   appsettings.Development.json
+   204     │   │   │   appsettings.json
+   205     │   │   │   Dockerfile
+   206     │   │   │   Imu.Api.http
+   207     │   │   │   Program.cs
+   208     │   │   │   Unipr.Imu.Api.csproj
+   209     │   │   │   Unipr.Imu.Api.csproj.user
+   210     │   │   │
+   211     │   │   ├───Controllers
+   212     │   │   │       ImmobiliController.cs
+   213     │   │   │
+   214     │   │   ├───Migrations
+   215     │   │   │       20231214092341_FirstMigration.cs
+   216     │   │   │       20231214092341_FirstMigration.Designer.cs
+   217     │   │   │       20231214112642_KafkaMigration.cs
+   218     │   │   │       20231214112642_KafkaMigration.Designer.cs
+   219     │   │   │       ImuDbContextModelSnapshot.cs
+   220     │   │   │
+   221     │   │   └───Properties
+   222     │   │           launchSettings.json
+   223     │   │
+   224     │   ├───Unipr.Imu.Business
+   225     │   │   │   Business.cs
+   226     │   │   │   Unipr.Imu.Business.csproj
+   227     │   │   │
+   228     │   │   ├───Abstraction
+   229     │   │   │       IBusiness.cs
+   230     │   │   │
+   231     │   │   ├───Kafka
+   232     │   │   │   │   KafkaTopics.cs
+   233     │   │   │   │
+   234     │   │   │   └───MessageHandlers
+   235     │   │   │           AbstractMessageHandler.cs
+   236     │   │   │           MessageHandlerFactory.cs
+   237     │   │   │           VersamentiKafkaMessageHandler.cs
+   238     │   │   │
+   239     │   │   └───Profiles
+   240     │   │           ImuProfiles.cs
+   241     │   │
+   242     │   ├───Unipr.Imu.ClientHttp
+   243     │   │   │   ClientHttp.cs
+   244     │   │   │   README.md
+   245     │   │   │   Unipr.Imu.ClientHttp.csproj
+   246     │   │   │
+   247     │   │   ├───Abstraction
+   248     │   │   │       IClientHttp.cs
+   249     │   │   │
+   250     │   │   └───DependencyInjection
+   251     │   │           UniprImuClientExtensions.cs
+   252     │   │           UniprImuClientOptions.cs
+   253     │   │
+   254     │   ├───Unipr.Imu.Repository
+   255     │   │   │   ImuDbContext.cs
+   256     │   │   │   Repository.cs
+   257     │   │   │   Unipr.Imu.Repository.csproj
+   258     │   │   │
+   259     │   │   ├───Abstraction
+   260     │   │   │       IRepository.cs
+   261     │   │   │
+   262     │   │   └───Model
+   263     │   │           AnagraficaImmobile.cs
+   264     │   │           CategoriaCatastale.cs
+   265     │   │           Immobile.cs
+   266     │   │           TransactionalOutbox.cs
+   267     │   │           VersamentoKafka.cs
+   268     │   │
+   269     │   └───Unipr.Imu.Shared
+   270     │           AssociaAnagraficaImmobileDto.cs
+   271     │           CategoriaCatastaleInsertDto.cs
+   272     │           ImmobileInsertDto.cs
+   273     │           README.md
+   274     │           Unipr.Imu.Shared.csproj
+   275     │
+   276     └───unipr-pagamenti
+   277         │   .dockerignore
+   278         │   .gitignore
+   279         │   NuGet.config
+   280         │   Unipr.Pagamenti.sln
+   281         │
+   282         ├───.nupkgs
+   283         │       Unipr.Anagrafiche.ClientHttp.5.0.2.nupkg
+   284         │       Unipr.Anagrafiche.Shared.5.0.2.nupkg
+   285         │       Unipr.Imu.ClientHttp.5.0.0.nupkg
+   286         │       Unipr.Imu.Shared.5.0.0.nupkg
+   287         │       Unipr.Pagamenti.ClientHttp.5.0.2.nupkg
+   288         │       Unipr.Pagamenti.Shared.5.0.2.nupkg
+   289         │       Utility.Kafka.2025.2.0.1.nupkg
+   290         │       Utility.Kafka.2025.2.0.2.nupkg
+   291         │
+   292         ├───Unipr.Pagamenti.Api
+   293         │   │   appsettings.Development.json
+   294         │   │   appsettings.json
+   295         │   │   Dockerfile
+   296         │   │   Pagamenti.Api.http
+   297         │   │   Program.cs
+   298         │   │   Unipr.Pagamenti.Api.csproj
+   299         │   │   Unipr.Pagamenti.Api.csproj.user
+   300         │   │
+   301         │   ├───Controllers
+   302         │   │       PagamentiController.cs
+   303         │   │
+   304         │   ├───Migrations
+   305         │   │       20231214102628_FirstMigration.cs
+   306         │   │       20231214102628_FirstMigration.Designer.cs
+   307         │   │       20231214112558_KafkaMigration.cs
+   308         │   │       20231214112558_KafkaMigration.Designer.cs
+   309         │   │       PagamentiDbContextModelSnapshot.cs
+   310         │   │
+   311         │   └───Properties
+   312         │           launchSettings.json
+   313         │
+   314         ├───Unipr.Pagamenti.Business
+   315         │   │   Business.cs
+   316         │   │   Subject.cs
+   317         │   │   Unipr.Pagamenti.Business.csproj
+   318         │   │
+   319         │   ├───Abstraction
+   320         │   │       IBusiness.cs
+   321         │   │       ISubject.cs
+   322         │   │       IUniprPagamentiObservable.cs
+   323         │   │       IUniprPagamentiObserver.cs
+   324         │   │
+   325         │   ├───Factory
+   326         │   │       TransactionalOutboxFactory.cs
+   327         │   │
+   328         │   ├───Kafka
+   329         │   │       KafkaTopics.cs
+   330         │   │       ProducerServiceWithSubscription.cs
+   331         │   │
+   332         │   └───Profiles
+   333         │           PagamentiProfiles.cs
+   334         │
+   335         ├───Unipr.Pagamenti.ClientHttp
+   336         │   │   ClientHttp.cs
+   337         │   │   README.md
+   338         │   │   Unipr.Pagamenti.ClientHttp.csproj
+   339         │   │
+   340         │   ├───Abstraction
+   341         │   │       IClientHttp.cs
+   342         │   │
+   343         │   └───DependencyInjection
+   344         │           UniprPagamentiClientExtensions.cs
+   345         │           UniprPagamentiClientOptions.cs
+   346         │
+   347         ├───Unipr.Pagamenti.Repository
+   348         │   │   PagamentiDbContext.cs
+   349         │   │   Repository.cs
+   350         │   │   Unipr.Pagamenti.Repository.csproj
+   351         │   │
+   352         │   ├───Abstraction
+   353         │   │       IRepository.cs
+   354         │   │
+   355         │   └───Model
+   356         │           TransactionalOutbox.cs
+   357         │           Versamento.cs
+   358         │
+   359         └───Unipr.Pagamenti.Shared
+   360                 README.md
+   361                 Unipr.Pagamenti.Shared.csproj
+   362                 VersamentoInsertDto.cs
+   363                 VersamentoReadDto.cs
