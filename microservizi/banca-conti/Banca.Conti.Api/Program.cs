@@ -1,0 +1,44 @@
+using Banca.Conti.Business;
+using Banca.Conti.Business.Abstraction;
+using Banca.Conti.Repository;
+using Banca.Conti.Repository.Abstraction;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Configurazione Database EF Core (BancaContiDb)
+var connectionString = builder.Configuration.GetConnectionString("BancaContiDb")
+    ?? throw new InvalidOperationException("Connection string 'BancaContiDb' non trovata nella configurazione.");
+
+builder.Services.AddDbContext<ContiDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+// Registrazione Dependency Injection per Repository e Business
+builder.Services.AddScoped<IRepository, Repository>();
+builder.Services.AddScoped<IBusiness, Business>();
+
+// Registrazione Controller
+builder.Services.AddControllers();
+
+// Configurazione Swagger / OpenAPI
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+// Swagger disponibile sia in Development sia in ambiente Docker/produzione
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Banca.Conti.Api v1");
+    options.RoutePrefix = string.Empty; // Swagger UI disponibile alla root "/"
+});
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
