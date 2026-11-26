@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\banca-conti\Banca.Conti.Shared\Banca.Conti.Shared.csproj" />
+    <ProjectReference Include="..\Banca.Transazioni.Repository\Banca.Transazioni.Repository.csproj" />
+    <ProjectReference Include="..\Banca.Transazioni.Shared\Banca.Transazioni.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Banca.Conti.Shared" Version="1.0.0" />
+    <PackageReference Include="Banca.Conti.ClientHttp" Version="1.0.0" />
+    <PackageReference Include="Utility.Kafka.2025" Version="2.0.2" />
+    
+   
+  </ItemGroup>
+
+</Project>
