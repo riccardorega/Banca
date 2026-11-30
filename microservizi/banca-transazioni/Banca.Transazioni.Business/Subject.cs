@@ -9,8 +9,6 @@ public class Subject() : ISubject
 {
     private Subject<int> nuovoBonifico { get; } = new Subject<int>();
 
-    
-
     IObservable<int> IbonificiObservable.NuovoBonifico => nuovoBonifico;
 
     IObserver<int> IBonificiObserver.NuovoBonfico => nuovoBonifico;

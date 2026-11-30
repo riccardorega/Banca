@@ -79,18 +79,43 @@ public class Repository(BonificiDbContext dbContext, ILogger<Repository> logger)
 
     public async Task InsertTransactionalOutboxAsync(TransactionalOutbox transactionalOutbox, CancellationToken cancellationToken = default)
     {
-        await dbContext.TransactionalOutbox.AddAsync(transactionalOutbox);
+        await dbContext.TransactionalOutbox.AddAsync(transactionalOutbox, cancellationToken);
     }
 
-    public Task BeginTransactionAsync(Func<CancellationToken, Task> action, CancellationToken cancellationToken = default)
+    public async Task BeginTransactionAsync(Func<CancellationToken, Task> action, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        var strategy = dbContext.Database.CreateExecutionStrategy();
+
+        await strategy.ExecuteAsync(async () =>
+        {
+            await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+            try
+            {
+                await action(cancellationToken);
+                await transaction.CommitAsync(cancellationToken);
+            }
+            catch
+            {
+                await transaction.RollbackAsync(cancellationToken);
+                throw;
+            }
+        });
     }
 
-    public Task<Bonifico> CreateBonificoAsync(InsertBonificoDto insertBonificoDto, CancellationToken cancellationToken = default)
+    public async Task<Bonifico> CreateBonificoAsync(InsertBonificoDto insertBonificoDto, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
-    }
+        var bonifico = new Bonifico
+        {
+            Id = Guid.NewGuid(),
+            IbanOrigine = insertBonificoDto.IbanOrigine.Trim(),
+            IbanDestinazione = insertBonificoDto.IbanDestinazione.Trim(),
+            Importo = insertBonificoDto.Importo,
+            Causale = insertBonificoDto.Causale.Trim(),
+            Stato = StatiBonifico.InElaborazione
+        };
 
+        await dbContext.Bonifici.AddAsync(bonifico, cancellationToken);
+        return bonifico;
+    }
     #endregion
 }

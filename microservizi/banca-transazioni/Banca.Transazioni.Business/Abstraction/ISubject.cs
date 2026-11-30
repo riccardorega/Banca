@@ -1,6 +1,6 @@
-﻿namespace UniprProducer.Business.Abstraction;
+﻿namespace Banca.Transazioni.Business.Abstraction;
 
-public interface ISubject : IUniprPagamentiObservable, IUniprPagamentiObserver
+public interface ISubject : IbonificiObservable, IBonificiObserver
 {
 
 }
