@@ -12,6 +12,8 @@ public class ContiDbContext : DbContext
     public DbSet<Cliente> Clienti => Set<Cliente>();
     public DbSet<Conto> Conti => Set<Conto>();
 
+    public DbSet<BonificoKafka> BonificiKafka { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -67,5 +69,8 @@ public class ContiDbContext : DbContext
                 .HasMaxLength(16)
                 .IsRequired();
         });
+
+        modelBuilder.Entity<BonificoKafka>().HasKey(s => s.Id);
+
     }
 }

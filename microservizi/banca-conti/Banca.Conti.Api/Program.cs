@@ -1,5 +1,8 @@
 using Banca.Conti.Business;
 using Banca.Conti.Business.Abstraction;
+using Banca.Conti.Business.Kafka;
+using Banca.Conti.Business.Kafka.MessageHandlers;
+using Banca.Conti.Business.Profiles;
 using Banca.Conti.Repository;
 using Banca.Conti.Repository.Abstraction;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +20,11 @@ builder.Services.AddDbContext<ContiDbContext>(options =>
 // Registrazione Dependency Injection per Repository e Business
 builder.Services.AddScoped<IRepository, Repository>();
 builder.Services.AddScoped<IBusiness, Business>();
+
+builder.Services.AddAutoMapper(typeof(AssemblyMarker));
+
+builder.Services.AddKafkaConsumerService<KafkaTopicsInput, MessageHandlerFactory>(builder.Configuration);
+
 
 // Registrazione Controller
 builder.Services.AddControllers();

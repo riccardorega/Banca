@@ -75,4 +75,10 @@ public class Repository(ContiDbContext dbContext, ILogger<Repository> logger) : 
     {
         return await dbContext.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task InsertVersamentoKafka(BonificoKafka bonificoKafka, CancellationToken cancellationToken = default)
+    {
+        await dbContext.BonificiKafka.AddAsync(bonificoKafka, cancellationToken);
+    }
+
 }

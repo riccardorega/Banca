@@ -14,4 +14,6 @@ public interface IRepository
 
     // Unit of work
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+
+    Task InsertVersamentoKafka(BonificoKafka bonificoKafka, CancellationToken cancellationToken = default);
 }
