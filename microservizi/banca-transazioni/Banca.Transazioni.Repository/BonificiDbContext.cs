@@ -6,14 +6,14 @@ namespace Banca.Transazioni.Repository;
 /// <summary>
 /// DbContext Entity Framework Core per il database BancaTransazioniDb.
 /// </summary>
-public class TransazioniDbContext : DbContext
+public class BonificiDbContext : DbContext
 {
-    public TransazioniDbContext(DbContextOptions<TransazioniDbContext> options) : base(options)
+    public BonificiDbContext(DbContextOptions<BonificiDbContext> options) : base(options)
     {
     }
 
-    public DbSet<Bonifico> Bonifici => Set<Bonifico>();
-    public DbSet<TransactionalOutboxRecord> TransactionalOutbox => Set<TransactionalOutboxRecord>();
+    public DbSet<Bonifico> Bonifici { get; set; }
+    public DbSet<TransactionalOutbox> TransactionalOutbox { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -49,7 +49,7 @@ public class TransazioniDbContext : DbContext
                 .IsRequired();
         });
 
-        modelBuilder.Entity<TransactionalOutboxRecord>(entity =>
+        modelBuilder.Entity<TransactionalOutbox>(entity =>
         {
             entity.ToTable("TransactionalOutbox");
 

@@ -3,7 +3,7 @@ namespace Banca.Transazioni.Repository.Model;
 /// <summary>
 /// Entità di persistenza mappata sulla tabella TransactionalOutbox in BancaTransazioniDb.
 /// </summary>
-public class TransactionalOutboxRecord
+public class TransactionalOutbox
 {
     public long Id { get; set; }
     public string Tabella { get; set; } = string.Empty;

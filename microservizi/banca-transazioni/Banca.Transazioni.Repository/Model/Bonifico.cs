@@ -1,3 +1,5 @@
+using Banca.Transazioni.Shared;
+
 namespace Banca.Transazioni.Repository.Model;
 
 /// <summary>
@@ -10,5 +12,5 @@ public class Bonifico
     public string IbanDestinazione { get; set; } = string.Empty;
     public decimal Importo { get; set; }
     public string Causale { get; set; } = string.Empty;
-    public string Stato { get; set; } = string.Empty;
+    public StatiBonifico Stato { get; set; }
 }

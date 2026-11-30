@@ -1,5 +1,6 @@
 using Banca.Transazioni.Repository.Abstraction;
 using Banca.Transazioni.Repository.Model;
+using Banca.Transazioni.Shared;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Logging;
@@ -9,7 +10,7 @@ namespace Banca.Transazioni.Repository;
 /// <summary>
 /// Implementazione del layer di persistenza per BancaTransazioniDb con supporto a transazioni locali atomiche.
 /// </summary>
-public class TransazioniRepository(TransazioniDbContext dbContext, ILogger<TransazioniRepository> logger) : ITransazioniRepository
+public class Repository(BonificiDbContext dbContext, ILogger<Repository> logger) : IRepository
 {
     public async Task<Bonifico?> GetBonificoByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
@@ -18,19 +19,7 @@ public class TransazioniRepository(TransazioniDbContext dbContext, ILogger<Trans
             .FirstOrDefaultAsync(b => b.Id == id, cancellationToken);
     }
 
-    public async Task<IEnumerable<Bonifico>> GetBonificiByIbanAsync(string iban, CancellationToken cancellationToken = default)
-    {
-        if (string.IsNullOrWhiteSpace(iban))
-        {
-            return [];
-        }
-
-        var normalizedIban = iban.Trim().ToUpperInvariant();
-        return await dbContext.Bonifici
-            .AsNoTracking()
-            .Where(b => b.IbanOrigine == normalizedIban || b.IbanDestinazione == normalizedIban)
-            .ToListAsync(cancellationToken);
-    }
+    
 
     public async Task AddBonificoAsync(Bonifico bonifico, CancellationToken cancellationToken = default)
     {
@@ -38,13 +27,13 @@ public class TransazioniRepository(TransazioniDbContext dbContext, ILogger<Trans
         await dbContext.Bonifici.AddAsync(bonifico, cancellationToken);
     }
 
-    public async Task AddOutboxRecordAsync(TransactionalOutboxRecord outboxRecord, CancellationToken cancellationToken = default)
+    public async Task AddOutboxRecordAsync(TransactionalOutbox outboxRecord, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(outboxRecord);
         await dbContext.TransactionalOutbox.AddAsync(outboxRecord, cancellationToken);
     }
 
-    public async Task InserisciBonificoConOutboxAsync(Bonifico bonifico, TransactionalOutboxRecord outboxRecord, CancellationToken cancellationToken = default)
+    public async Task InserisciBonificoConOutboxAsync(Bonifico bonifico, TransactionalOutbox outboxRecord, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(bonifico);
         ArgumentNullException.ThrowIfNull(outboxRecord);
@@ -66,13 +55,42 @@ public class TransazioniRepository(TransazioniDbContext dbContext, ILogger<Trans
         }
     }
 
-    public async Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
-    {
-        return await dbContext.Database.BeginTransactionAsync(cancellationToken);
-    }
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         return await dbContext.SaveChangesAsync(cancellationToken);
     }
+
+    #region TransactionalOutbox
+
+    public async Task<IEnumerable<TransactionalOutbox>> GetAllTransactionalOutboxAsync(CancellationToken cancellationToken = default) => await dbContext.TransactionalOutbox.ToListAsync(cancellationToken);
+
+    public async Task<TransactionalOutbox?> GetTransactionalOutboxByKeyAsync(long id, CancellationToken cancellationToken = default)
+    {
+        return await dbContext.TransactionalOutbox.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+    }
+
+    public async Task DeleteTransactionalOutboxAsync(long id, CancellationToken cancellationToken = default)
+    {
+        dbContext.TransactionalOutbox.Remove(
+            (await GetTransactionalOutboxByKeyAsync(id, cancellationToken)) ??
+            throw new ArgumentException($"TransactionalOutbox con id {id} non trovato", nameof(id)));
+    }
+
+    public async Task InsertTransactionalOutboxAsync(TransactionalOutbox transactionalOutbox, CancellationToken cancellationToken = default)
+    {
+        await dbContext.TransactionalOutbox.AddAsync(transactionalOutbox);
+    }
+
+    public Task BeginTransactionAsync(Func<CancellationToken, Task> action, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Bonifico> CreateBonificoAsync(InsertBonificoDto insertBonificoDto, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException();
+    }
+
+    #endregion
 }

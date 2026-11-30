@@ -7,17 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="System.Reactive" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\librerie\Utility.Kafka.2025\Utility.Kafka.2025\Utility.Kafka.2025.csproj" />
+    <ProjectReference Include="..\..\banca-conti\Banca.Conti.ClientHttp\Banca.Conti.ClientHttp.csproj" />
     <ProjectReference Include="..\..\banca-conti\Banca.Conti.Shared\Banca.Conti.Shared.csproj" />
     <ProjectReference Include="..\Banca.Transazioni.Repository\Banca.Transazioni.Repository.csproj" />
     <ProjectReference Include="..\Banca.Transazioni.Shared\Banca.Transazioni.Shared.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Banca.Conti.Shared" Version="1.0.0" />
-    <PackageReference Include="Banca.Conti.ClientHttp" Version="1.0.0" />
-    <PackageReference Include="Utility.Kafka.2025" Version="2.0.2" />
-    
-   
-  </ItemGroup>
+  
 
 </Project>
