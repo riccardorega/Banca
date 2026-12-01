@@ -29,7 +29,7 @@ public class ClientiController(IBusiness business, ILogger<ClientiController> lo
         try
         {
             await business.CreaClienteAsync(dto, cancellationToken);
-            return CreatedAtAction(nameof(GetCliente), new { codiceFiscale = dto.CodiceFiscale }, dto);
+            return Ok();
         }
         catch (ArgumentException ex)
         {

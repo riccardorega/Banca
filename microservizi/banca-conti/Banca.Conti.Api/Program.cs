@@ -7,6 +7,8 @@ using Banca.Conti.Repository;
 using Banca.Conti.Repository.Abstraction;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using Utility.Kafka.Abstractions.Clients;
+using Utility.Kafka.Clients;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,9 +26,9 @@ builder.Services.AddScoped<IBusiness, Business>();
 builder.Services.AddAutoMapper(typeof(AssemblyMarker));
 
 builder.Services.AddKafkaConsumerService<KafkaTopicsInput, MessageHandlerFactory>(builder.Configuration);
-
-
-// Registrazione Controller
+builder.Services.Configure<KafkaProducerClientOptions>(
+    builder.Configuration.GetSection(KafkaProducerClientOptions.SectionName));
+builder.Services.AddSingleton<IProducerClient<string, string>, ProducerClient>();// Registrazione Controller
 builder.Services.AddControllers();
 
 // Configurazione Swagger / OpenAPI
