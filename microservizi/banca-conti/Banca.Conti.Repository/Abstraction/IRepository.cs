@@ -9,7 +9,7 @@ public interface IRepository
     Task AddClienteAsync(Cliente cliente, CancellationToken cancellationToken = default);
 
     // Conti
-    Task<ContoDto?> GetContoByIbanAsync(string iban, CancellationToken cancellationToken = default);
+    Task<Conto?> GetContoByIbanAsync(string iban, CancellationToken cancellationToken = default);
     Task  AddContoAsync(Conto conto, CancellationToken cancellationToken = default);
 
     // Unit of work

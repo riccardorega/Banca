@@ -4,19 +4,19 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+	  <IsPackable>true</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Banca.Transazioni.Business" Version="1.0.0" />
+    <PackageReference Include="Banca.Transazioni.Repository" Version="1.0.0" />
+    <PackageReference Include="Banca.Transazioni.Shared" Version="1.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.2" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
     <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="9.2.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Banca.Transazioni.Business\Banca.Transazioni.Business.csproj" />
-    <ProjectReference Include="..\Banca.Transazioni.Repository\Banca.Transazioni.Repository.csproj" />
-    <ProjectReference Include="..\Banca.Transazioni.Shared\Banca.Transazioni.Shared.csproj" />
-  </ItemGroup>
+  
 
 </Project>

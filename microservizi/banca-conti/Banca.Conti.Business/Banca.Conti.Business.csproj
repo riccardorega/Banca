@@ -6,16 +6,14 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\librerie\Utility.Kafka.2025\Utility.Kafka.2025\Utility.Kafka.2025.csproj" />
-    <ProjectReference Include="..\..\banca-transazioni\Banca.Transazioni.Shared\Banca.Transazioni.Shared.csproj" />
-    <ProjectReference Include="..\Banca.Conti.Repository\Banca.Conti.Repository.csproj" />
-    <ProjectReference Include="..\Banca.Conti.Shared\Banca.Conti.Shared.csproj" />
-  </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Banca.Conti.Repository" Version="1.0.0" />
+    <PackageReference Include="Banca.Conti.Shared" Version="1.0.1" />
+    <PackageReference Include="Banca.Transazioni.Shared" Version="1.0.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.11" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.11" />
+    <PackageReference Include="Utility.Kafka.2025" Version="2.0.2" />
   </ItemGroup>
 
 </Project>

@@ -14,6 +14,8 @@ public class Repository(ContiDbContext dbContext, ILogger<Repository> logger) : 
          var cliente = await dbContext.Clienti
             .Include(c => c.Conti)
             .FirstOrDefaultAsync(c => c.CodiceFiscale == codiceFiscale, cancellationToken);
+        if (cliente is null)
+            return null;
         return new ClienteDto
         {
             CodiceFiscale = cliente.CodiceFiscale,
@@ -28,7 +30,7 @@ public class Repository(ContiDbContext dbContext, ILogger<Repository> logger) : 
 
     public async Task AddClienteAsync(Cliente cliente, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(cliente);
+        
 
         await dbContext.Clienti.AddAsync(cliente, cancellationToken);
         await dbContext.SaveChangesAsync(cancellationToken);
@@ -39,18 +41,16 @@ public class Repository(ContiDbContext dbContext, ILogger<Repository> logger) : 
    
 
     // Conti
-    public async Task<ContoDto?> GetContoByIbanAsync(string iban, CancellationToken cancellationToken = default)
+    public async Task<Conto?> GetContoByIbanAsync(string iban, CancellationToken cancellationToken = default)
     {
          var conto = await dbContext.Conti
             .Include(c => c.Cliente)
             .FirstOrDefaultAsync(c => c.Iban == iban, cancellationToken);
 
-        return new ContoDto
-        {
-            Iban = conto.Iban,
-            Importo = conto.Importo,
-            CodiceFiscaleCliente = conto.CodiceFiscaleCliente,
-        };
+        if (conto is null)
+            return null;
+
+        return conto;
 
 
     }

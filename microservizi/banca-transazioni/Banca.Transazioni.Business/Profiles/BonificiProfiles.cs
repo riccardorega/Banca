@@ -22,5 +22,6 @@ public class TransazioniProfile : Profile
         CreateMap<Bonifico, InsertBonificoDto>();
         CreateMap<Bonifico, BonificoDto>();
         CreateMap<BonificoDto, Bonifico>();
+        CreateMap<EsitoBonificoDto, EsitoBonificoDto>();
     }
 }

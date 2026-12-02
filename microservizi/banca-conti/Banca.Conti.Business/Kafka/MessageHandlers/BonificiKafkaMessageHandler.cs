@@ -2,6 +2,7 @@
 using Banca.Conti.Repository.Abstraction;
 using Banca.Conti.Repository.Model;
 using Banca.Transazioni.Shared;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
 using Utility.Kafka.Abstractions.Clients;
@@ -54,6 +55,7 @@ public class BonificiKafkaMessageHandler(ILogger<BonificiKafkaMessageHandler> lo
             // 3. Addebito e accredito sui saldi
             contoOrigine.Importo -= domainDto.Importo;
             contoDestinazione.Importo += domainDto.Importo;
+            await repository.SaveChangesAsync(cancellationToken);
 
             esito = new EsitoBonificoDto
             {
@@ -71,7 +73,7 @@ public class BonificiKafkaMessageHandler(ILogger<BonificiKafkaMessageHandler> lo
         };
 
         string payloadJson = JsonSerializer.Serialize(messaggioEsito);
-        await producerClient.ProduceAsync("EsitiBonifici", domainDto.Id.ToString(), payloadJson, cancellationToken);
+        await producerClient.ProduceAsync("bonifico-esiti", domainDto.Id.ToString(), payloadJson, cancellationToken);
     }
     protected override async Task UpdateDtoAsync(BonificoKafka domainDto, CancellationToken cancellationToken = default) {
         await Task.CompletedTask;

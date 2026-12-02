@@ -5,7 +5,7 @@ namespace Banca.Transazioni.Shared;
 /// </summary>
 public enum StatiBonifico
 {
-    InElaborazione,
-    Eseguito,
-    Rifiutato
+    InElaborazione= 0,
+    Eseguito = 1,
+    Rifiutato =2 
 }

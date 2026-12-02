@@ -3,7 +3,6 @@ using Banca.Conti.Repository.Abstraction;
 using Banca.Conti.Repository.Model;
 using Banca.Conti.Shared;
 using Microsoft.Extensions.Logging;
-using System.Xml;
 
 namespace Banca.Conti.Business;
 
@@ -96,7 +95,16 @@ public class Business(IRepository repository, ILogger<Business> logger) : IBusin
 
         var normalizedIban = iban.Trim().ToUpperInvariant();
         var conto = await repository.GetContoByIbanAsync(normalizedIban, cancellationToken);
-        return conto;
+        if(conto == null)
+        {
+            return null;
+        }
+        return new ContoDto
+        {
+            Iban = conto.Iban,
+            Importo = conto.Importo,
+            CodiceFiscaleCliente = conto.CodiceFiscaleCliente,
+        };
     }
 
     

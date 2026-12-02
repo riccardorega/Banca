@@ -16,6 +16,7 @@ public interface IRepository
     Task<Bonifico?> GetBonificoByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
 
+
     #region TransactionalOutbox
 
     Task<IEnumerable<TransactionalOutbox>> GetAllTransactionalOutboxAsync(CancellationToken cancellationToken = default);

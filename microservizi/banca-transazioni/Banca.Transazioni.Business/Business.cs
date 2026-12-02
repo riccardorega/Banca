@@ -1,7 +1,6 @@
 using System.Net;
 using System.Text.Json;
 using Banca.Conti.ClientHttp.Abstraction;
-using Banca.Conti.Shared;
 using Banca.Transazioni.Business.Abstraction;
 using Banca.Transazioni.Repository.Abstraction;
 using Banca.Transazioni.Repository.Model;
@@ -10,16 +9,11 @@ using Microsoft.Extensions.Logging;
 using Utility.Kafka.Constants;
 using Utility.Kafka.Messages;
 using AutoMapper;
+
 using Banca.Transazioni.Business.Factory;
 namespace Banca.Transazioni.Business;
 
-/// <summary>
-/// Implementazione della logica di business dei bonifici:
-/// - Validazione formale iniziale (3.1)
-/// - Verifica sincrona tramite IContiClient (3.2)
-/// - Generazione GUID e persistenza atomica transactional outbox (3.3)
-/// - Consultazione bonifico per id e storico per iban
-/// </summary>
+
 public class Business(
     IRepository repository,
     IContiClient contiClient,
@@ -31,6 +25,17 @@ public class Business(
 
     public async Task CreaBonificoAsync(InsertBonificoDto dto, CancellationToken cancellationToken = default)
     {
+        var c = await contiClient.GetContoAsync(dto.IbanDestinazione, cancellationToken);
+        var c1 = await contiClient.GetContoAsync(dto.IbanOrigine, cancellationToken);
+        if(c == null || c1 == null)
+        {
+            throw new InvalidOperationException("iban non corretti");
+        }
+        if(c1.Importo < dto.Importo)
+        {
+            throw new InvalidOperationException("saldo non sufficiente");
+        }
+
         await repository.BeginTransactionAsync(async (CancellationToken cancellation) =>
         {
             var bonfico = await repository.CreateBonificoAsync(dto, cancellation);
@@ -52,25 +57,4 @@ public class Business(
 
     }
 
-   
-  
-    private async Task<ContoDto?> VerificaContoAsync(string iban, string ruoloConto, CancellationToken cancellationToken)
-    {
-        try
-        {
-            return await contiClient.GetContoAsync(iban, cancellationToken);
-        }
-        catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
-        {
-            return null;
-        }
-        catch (HttpRequestException ex)
-        {
-            return null;
-        }
-        catch (Exception ex) when (ex is TimeoutException || (ex is TaskCanceledException && !cancellationToken.IsCancellationRequested))
-        {
-            return null;
-        }
-    }
 }

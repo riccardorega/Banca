@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Banca.Transazioni.Repository.Abstraction;
+using Banca.Transazioni.Shared;
 using Microsoft.Extensions.Logging;
 using Utility.Kafka.MessageHandlers;
 
@@ -39,5 +40,6 @@ public abstract class AbstractMessageHandler<TMessageDTO, TDomainDTO>(
 
     protected abstract Task InsertDtoAsync(TDomainDTO domainDto, CancellationToken cancellationToken = default);
     protected abstract Task UpdateDtoAsync(TDomainDTO domainDto, CancellationToken cancellationToken = default);
+    
     protected abstract Task DeleteDtoAsync(TDomainDTO domainDto, CancellationToken cancellationToken = default);
 }

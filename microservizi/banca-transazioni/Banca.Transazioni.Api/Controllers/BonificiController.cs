@@ -22,13 +22,18 @@ public class BonificiController(IBusiness business, ILogger<BonificiController> 
         
          catch (TimeoutRejectedException ex)
         {
-            logger.LogError(ex, "Timeout policy verso Microservizio Conti");
+            
             return StatusCode(StatusCodes.Status503ServiceUnavailable, new { message = "Timeout durante la comunicazione con il microservizio Conti." });
         }
         catch (HttpRequestException ex)
         {
-            logger.LogError(ex, "Errore di rete verso Microservizio Conti: {Message}", ex.Message);
+           
             return StatusCode(StatusCodes.Status503ServiceUnavailable, new { message = "Il microservizio Conti non è al momento raggiungibile." });
+        }
+        catch(InvalidOperationException ex)
+        {
+            
+            return StatusCode(StatusCodes.Status400BadRequest, new { message =ex.Message });
         }
     }
 

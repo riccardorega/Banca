@@ -21,7 +21,6 @@ public class EsitiBonificiKafkaMessageHandler(
             return;
         }
 
-        // Idempotenza: se non è più InElaborazione, è già stato aggiornato
         if (bonifico.Stato!= StatiBonifico.InElaborazione)
         {
             logger.LogInformation("Bonifico {Id} già elaborato (Stato: {Stato}).", bonifico.Id, bonifico.Stato);
@@ -29,6 +28,7 @@ public class EsitiBonificiKafkaMessageHandler(
         }
 
         bonifico.Stato = domainDto.Stato;
+        
     }
 
     protected override Task InsertDtoAsync(EsitoBonificoDto domainDto, CancellationToken cancellationToken = default)
