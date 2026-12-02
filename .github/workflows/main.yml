@@ -38,7 +38,7 @@ jobs:
       - name: Genera pacchetti NuGet (.nupkg)
         run: |
           mkdir -p ./nupkgs-out
-          dotnet pack "librerie/Utility.Kafka.2025/Utility.Kafka.2025.csproj" -c Release -o ./nupkgs-out
+          dotnet pack "librerie/Utility.Kafka.2025/Utility.Kafka.2025/Utility.Kafka.2025.csproj" -c Release -o ./nupkgs-out
           dotnet pack "microservizi/banca-conti/Banca.Conti.Shared/Banca.Conti.Shared.csproj" -c Release -o ./nupkgs-out
           dotnet pack "microservizi/banca-conti/Banca.Conti.ClientHttp/Banca.Conti.ClientHttp.csproj" -c Release -o ./nupkgs-out
           dotnet pack "microservizi/banca-transazioni/Banca.Transazioni.Shared/Banca.Transazioni.Shared.csproj" -c Release -o ./nupkgs-out
