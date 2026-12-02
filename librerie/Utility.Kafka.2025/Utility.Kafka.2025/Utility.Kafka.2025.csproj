@@ -8,9 +8,10 @@
     <PackageVersion>2.0.2</PackageVersion>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
-    <RepositoryUrl>https://github.com/Toooomm/Utility.Kafka.2025</RepositoryUrl>
+	  <RepositoryUrl>https://github.com/riccardorega/Banca.git</RepositoryUrl>
 	<IsPackable>true</IsPackable>
 	<Description>Libreria business per Kafka.</Description>
+	  
   </PropertyGroup>
 	<ItemGroup>
 		<None Include="README.md" Pack="true" PackagePath="\" />

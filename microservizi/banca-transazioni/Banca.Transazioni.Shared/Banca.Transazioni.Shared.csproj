@@ -9,6 +9,7 @@
     <Authors>Banca Microservizi</Authors>
     <Description>Contratti dati, DTO ed eventi Kafka del microservizio Banca.Transazioni.</Description>
     <IsPackable>true</IsPackable>
+	  <RepositoryUrl>https://github.com/riccardorega/Banca.git</RepositoryUrl>
   </PropertyGroup>
 
 </Project>

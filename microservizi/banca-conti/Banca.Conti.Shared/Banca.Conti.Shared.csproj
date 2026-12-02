@@ -9,6 +9,8 @@
     <Authors>Banca Microservizi</Authors>
     <Description>Contratti dati e DTO del microservizio Banca.Conti.</Description>
     <IsPackable>true</IsPackable>
+	  <RepositoryUrl>https://github.com/riccardorega/Banca.git</RepositoryUrl>
   </PropertyGroup>
+	
 
 </Project>

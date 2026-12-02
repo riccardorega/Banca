@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 	  <IsPackable>true</IsPackable>
+	  <RepositoryUrl>https://github.com/riccardorega/Banca.git</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
