@@ -1,0 +1,47 @@
+name: Publish NuGet Packages
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'librerie/**'
+      - 'microservizi/banca-conti/Banca.Conti.ClientHttp/**'
+      - 'microservizi/banca-conti/Banca.Conti.Shared/**'
+      - 'microservizi/banca-transazioni/Banca.Transazioni.Shared/**'
+  workflow_dispatch: # Ti permette di avviarla anche manualmente con un clic da GitHub
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-nuget:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sorgente
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Configura GitHub Packages come sorgente NuGet
+        run: >
+          dotnet nuget add source
+          --username ${{ github.actor }}
+          --password ${{ secrets.GITHUB_TOKEN }}
+          --store-password-in-clear-text
+          --name github
+          "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
+
+      - name: Genera pacchetti NuGet (.nupkg)
+        run: |
+          mkdir -p ./nupkgs-out
+          dotnet pack "librerie/Utility.Kafka.2025/Utility.Kafka.2025.csproj" -c Release -o ./nupkgs-out
+          dotnet pack "microservizi/banca-conti/Banca.Conti.Shared/Banca.Conti.Shared.csproj" -c Release -o ./nupkgs-out
+          dotnet pack "microservizi/banca-conti/Banca.Conti.ClientHttp/Banca.Conti.ClientHttp.csproj" -c Release -o ./nupkgs-out
+          dotnet pack "microservizi/banca-transazioni/Banca.Transazioni.Shared/Banca.Transazioni.Shared.csproj" -c Release -o ./nupkgs-out
+
+      - name: Pubblica pacchetti su GitHub Packages
+        run: dotnet nuget push "./nupkgs-out/*.nupkg" --source "github" --skip-duplicate
