@@ -6,11 +6,17 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
+
+# Copia configurazione NuGet e pacchetti locali
+COPY ["microservizi/banca-conti/NuGet.config", "microservizi/banca-conti/"]
+COPY ["microservizi/banca-conti/.nupkgs/", "microservizi/banca-conti/.nupkgs/"]
+
+# Copia i csproj dei progetti effettivamente referenziati (rimosso Banca.Conti.Shared se ora è un pacchetto NuGet)
 COPY ["microservizi/banca-conti/Banca.Conti.Api/Banca.Conti.Api.csproj", "microservizi/banca-conti/Banca.Conti.Api/"]
 COPY ["microservizi/banca-conti/Banca.Conti.Business/Banca.Conti.Business.csproj", "microservizi/banca-conti/Banca.Conti.Business/"]
 COPY ["microservizi/banca-conti/Banca.Conti.Repository/Banca.Conti.Repository.csproj", "microservizi/banca-conti/Banca.Conti.Repository/"]
-COPY ["microservizi/banca-conti/Banca.Conti.Shared/Banca.Conti.Shared.csproj", "microservizi/banca-conti/Banca.Conti.Shared/"]
-RUN dotnet restore "microservizi/banca-conti/Banca.Conti.Api/Banca.Conti.Api.csproj"
+
+RUN dotnet restore "microservizi/banca-conti/Banca.Conti.Api/Banca.Conti.Api.csproj" --configfile "microservizi/banca-conti/NuGet.config"
 COPY . .
 WORKDIR "/src/microservizi/banca-conti/Banca.Conti.Api"
 RUN dotnet build "Banca.Conti.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
