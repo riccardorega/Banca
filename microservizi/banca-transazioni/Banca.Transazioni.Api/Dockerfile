@@ -9,7 +9,6 @@ WORKDIR /src
 
 # Copia configurazione NuGet e pacchetti locali dalla root della solution
 COPY ["microservizi/banca-transazioni/NuGet.config", "microservizi/banca-transazioni/"]
-COPY ["microservizi/banca-transazioni/.nupkgs/", "microservizi/banca-transazioni/.nupkgs/"]
 
 # Copia i csproj dei progetti effettivamente referenziati (rimosso Banca.Transazioni.Shared se ora è un pacchetto NuGet)
 COPY ["microservizi/banca-transazioni/Banca.Transazioni.Api/Banca.Transazioni.Api.csproj", "microservizi/banca-transazioni/Banca.Transazioni.Api/"]

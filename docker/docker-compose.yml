@@ -56,6 +56,40 @@ services:
     networks:
       - banca-network
 
+  banca-conti:
+    image: ghcr.io/riccardorega/banca-conti:latest
+    container_name: banca-conti
+    restart: unless-stopped
+    depends_on:
+      - sqlserver
+      - kafka
+    ports:
+      - "5001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=BancaContiDb;User Id=sa;Password=BancaPassword2026!;TrustServerCertificate=True;"
+      Kafka__BootstrapServers: "kafka:29092"
+    networks:
+      - banca-network
+
+  banca-transazioni:
+    image: ghcr.io/riccardorega/banca-transazioni:latest
+    container_name: banca-transazioni
+    restart: unless-stopped
+    depends_on:
+      - sqlserver
+      - kafka
+      - banca-conti
+    ports:
+      - "5002:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=BancaTransazioniDb;User Id=sa;Password=BancaPassword2026!;TrustServerCertificate=True;"
+      Kafka__BootstrapServers: "kafka:29092"
+      BancaContiClient__BaseUrl: "http://banca-conti:8080"
+    networks:
+      - banca-network
+
 networks:
   banca-network:
     name: banca-network
