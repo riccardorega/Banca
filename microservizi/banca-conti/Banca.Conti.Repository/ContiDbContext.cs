@@ -25,23 +25,23 @@ public class ContiDbContext : DbContext
             entity.HasKey(e => e.CodiceFiscale);
 
             entity.Property(e => e.CodiceFiscale)
-                .HasMaxLength(16)
+                
                 .IsRequired();
 
             entity.Property(e => e.Nome)
-                .HasMaxLength(100)
+                
                 .IsRequired();
 
             entity.Property(e => e.Cognome)
-                .HasMaxLength(100)
+                
                 .IsRequired();
 
             entity.Property(e => e.Email)
-                .HasMaxLength(150)
+                
                 .IsRequired();
 
             entity.Property(e => e.Telefono)
-                .HasMaxLength(30)
+               
                 .IsRequired();
 
             entity.HasMany(e => e.Conti)
@@ -58,7 +58,7 @@ public class ContiDbContext : DbContext
             entity.HasKey(e => e.Iban);
 
             entity.Property(e => e.Iban)
-                .HasMaxLength(27)
+                
                 .IsRequired();
 
             entity.Property(e => e.Importo)
@@ -66,7 +66,7 @@ public class ContiDbContext : DbContext
                 .IsRequired();
 
             entity.Property(e => e.CodiceFiscaleCliente)
-                .HasMaxLength(16)
+                
                 .IsRequired();
         });
 

@@ -14,7 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Configurazione Database EF Core (BancaContiDb)
 var connectionString = builder.Configuration.GetConnectionString("BancaContiDb")
-    ?? throw new InvalidOperationException("Connection string 'BancaContiDb' non trovata nella configurazione.");
+    ;
 
 builder.Services.AddDbContext<ContiDbContext>(options =>
     options.UseSqlServer(connectionString));
@@ -37,13 +37,11 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Swagger disponibile sia in Development sia in ambiente Docker/produzione
-app.UseSwagger();
-app.UseSwaggerUI(options =>
+if (app.Environment.IsDevelopment())
 {
-    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Banca.Conti.Api v1");
-    options.RoutePrefix = string.Empty; // Swagger UI disponibile alla root "/"
-});
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 app.UseHttpsRedirection();
 
@@ -51,4 +49,4 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+await app.RunAsync();

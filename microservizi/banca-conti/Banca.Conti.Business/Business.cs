@@ -14,7 +14,6 @@ public class Business(IRepository repository, ILogger<Business> logger) : IBusin
         ArgumentNullException.ThrowIfNull(dto);
 
         var cf = dto.CodiceFiscale.Trim().ToUpperInvariant();
-        logger.LogInformation("Creazione nuovo cliente con CF: {CodiceFiscale}", cf);
 
         if (string.IsNullOrWhiteSpace(cf) || cf.Length != 16)
         {
@@ -23,14 +22,13 @@ public class Business(IRepository repository, ILogger<Business> logger) : IBusin
 
         if (await repository.GetClienteByCodiceFiscaleAsync(cf, cancellationToken) != null)
         {
-            logger.LogWarning("Cliente con CF {CodiceFiscale} già esistente", cf);
             throw new InvalidOperationException($"Il cliente con codice fiscale '{cf}' è già registrato.");
         }
+ 
 
 
         
         await repository.AddClienteAsync(new Cliente { CodiceFiscale=dto.CodiceFiscale,Nome=dto.Nome,Cognome = dto.Cognome,Email=dto.Email,Telefono=dto.Telefono}, cancellationToken);
-        logger.LogInformation("Cliente {CodiceFiscale} creato con successo", cf);
 
         
     }
@@ -51,24 +49,20 @@ public class Business(IRepository repository, ILogger<Business> logger) : IBusin
     // Conti
     public async Task ApriContoAsync(ContoDto dto, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(dto);
 
         var iban = dto.Iban.Trim().ToUpperInvariant();
         var cf = dto.CodiceFiscaleCliente.Trim().ToUpperInvariant();
 
-        logger.LogInformation("Richiesta apertura conto IBAN: {Iban} per cliente: {CodiceFiscaleCliente}, Importo: {Importo}",
-            iban, cf, dto.Importo);
 
         if (dto.Importo <= 0)
         {
-            throw new ArgumentException("L'importo iniziale deve essere strettamente maggiore di zero.", nameof(dto.Importo));
+            throw new InvalidOperationException("L'importo iniziale deve essere strettamente maggiore di zero.");
         }
 
         var clienteExists = await repository.GetClienteByCodiceFiscaleAsync(cf, cancellationToken);
         if (clienteExists == null)
         {
-            logger.LogWarning("Cliente con CF {CodiceFiscale} non trovato per apertura conto", cf);
-            throw new KeyNotFoundException($"Cliente con codice fiscale '{cf}' non trovato.");
+            throw new InvalidOperationException($"Cliente con codice fiscale '{cf}' non trovato.");
         }
 
         var ibanExists = await repository.GetContoByIbanAsync(iban, cancellationToken);
@@ -81,7 +75,6 @@ public class Business(IRepository repository, ILogger<Business> logger) : IBusin
         
 
         await repository.AddContoAsync(new Conto { CodiceFiscaleCliente = dto.CodiceFiscaleCliente,Iban =dto.Iban,Importo = dto.Importo}, cancellationToken);
-        logger.LogInformation("Conto {Iban} aperto con successo", iban);
 
         
     }
