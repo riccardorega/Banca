@@ -10,12 +10,12 @@ on:
       - 'microservizi/banca-conti/Banca.Conti.ClientHttp/**'
       - 'microservizi/banca-conti/Banca.Conti.Shared/**'
       - 'microservizi/banca-transazioni/Banca.Transazioni.Shared/**'
-      - 'NuGet.config'
+      - 'microservizi/**/NuGet.config'
   workflow_dispatch:
 
 env:
   NUGET_USER: ${{ github.actor }}
-  NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+  NUGET_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   publish_nuget:
@@ -38,9 +38,9 @@ jobs:
           dotnet pack "librerie/Utility.Kafka.2025/Utility.Kafka.2025/Utility.Kafka.2025.csproj" -c Release -o ./nupkgs
           dotnet pack "microservizi/banca-conti/Banca.Conti.Shared/Banca.Conti.Shared.csproj" -c Release -o ./nupkgs
           dotnet pack "microservizi/banca-transazioni/Banca.Transazioni.Shared/Banca.Transazioni.Shared.csproj" -c Release -o ./nupkgs
-          dotnet nuget push "./nupkgs/*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }}
+          (cd microservizi/banca-conti && dotnet nuget push "../../nupkgs/*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }})
 
       - name: Pack e Push ClientHttp
         run: |
           dotnet pack "microservizi/banca-conti/Banca.Conti.ClientHttp/Banca.Conti.ClientHttp.csproj" -c Release -o ./nupkgs
-          dotnet nuget push "./nupkgs/Banca.Conti.ClientHttp.*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }}
+          (cd microservizi/banca-conti && dotnet nuget push "../../nupkgs/Banca.Conti.ClientHttp.*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }})
