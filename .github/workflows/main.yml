@@ -7,9 +7,13 @@ on:
     tags: [ "v*" ]
     paths:
       - 'librerie/**'
-      - 'microservizi/banca-conti/Banca.Conti.ClientHttp/**'
       - 'microservizi/banca-conti/Banca.Conti.Shared/**'
+      - 'microservizi/banca-conti/Banca.Conti.ClientHttp/**'
+      - 'microservizi/banca-conti/Banca.Conti.Repository/**'
+      - 'microservizi/banca-conti/Banca.Conti.Business/**'
       - 'microservizi/banca-transazioni/Banca.Transazioni.Shared/**'
+      - 'microservizi/banca-transazioni/Banca.Transazioni.Repository/**'
+      - 'microservizi/banca-transazioni/Banca.Transazioni.Business/**'
       - 'microservizi/**/NuGet.config'
   workflow_dispatch:
 
@@ -32,7 +36,7 @@ jobs:
         with:
           dotnet-version: 9.0.x
 
-      - name: Pack e Push pacchetti base
+      - name: Livello 1 - Pack e Push Shared e Kafka
         run: |
           mkdir -p ./nupkgs
           dotnet pack "librerie/Utility.Kafka.2025/Utility.Kafka.2025/Utility.Kafka.2025.csproj" -c Release -o ./nupkgs
@@ -40,7 +44,16 @@ jobs:
           dotnet pack "microservizi/banca-transazioni/Banca.Transazioni.Shared/Banca.Transazioni.Shared.csproj" -c Release -o ./nupkgs
           (cd microservizi/banca-conti && dotnet nuget push "../../nupkgs/*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }})
 
-      - name: Pack e Push ClientHttp
+      - name: Livello 2 - Pack e Push ClientHttp e Repository
         run: |
           dotnet pack "microservizi/banca-conti/Banca.Conti.ClientHttp/Banca.Conti.ClientHttp.csproj" -c Release -o ./nupkgs
-          (cd microservizi/banca-conti && dotnet nuget push "../../nupkgs/Banca.Conti.ClientHttp.*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }})
+          dotnet pack "microservizi/banca-conti/Banca.Conti.Repository/Banca.Conti.Repository.csproj" -c Release -o ./nupkgs
+          dotnet pack "microservizi/banca-transazioni/Banca.Transazioni.Repository/Banca.Transazioni.Repository.csproj" -c Release -o ./nupkgs
+          (cd microservizi/banca-conti && dotnet nuget push "../../nupkgs/*ClientHttp*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }})
+          (cd microservizi/banca-conti && dotnet nuget push "../../nupkgs/*Repository*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }})
+
+      - name: Livello 3 - Pack e Push Business
+        run: |
+          dotnet pack "microservizi/banca-conti/Banca.Conti.Business/Banca.Conti.Business.csproj" -c Release -o ./nupkgs
+          dotnet pack "microservizi/banca-transazioni/Banca.Transazioni.Business/Banca.Transazioni.Business.csproj" -c Release -o ./nupkgs
+          (cd microservizi/banca-conti && dotnet nuget push "../../nupkgs/*Business*.nupkg" --source "riccardorega" --skip-duplicate --api-key ${{ secrets.GITHUB_TOKEN }})
