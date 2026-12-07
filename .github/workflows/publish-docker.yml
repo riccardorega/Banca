@@ -1,49 +1,81 @@
-name: Build and Push Docker Images
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Docker
 
 on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+    paths:
+      - 'microservizi/**'
+      - 'NuGet.config'
   workflow_run:
-    workflows: ["Publish NuGet Packages"]
+    workflows: ["NuGet"]
     types: [completed]
-  workflow_dispatch: # Ti permette di avviarlo anche a mano con un clic da GitHub
+  workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: write
+env:
+  REGISTRY: ghcr.io
 
 jobs:
-  build-and-push-images:
+  publish_docker:
     runs-on: ubuntu-latest
-    # Esegue solo se il workflow precedente è andato a buon fine (o se avviato a mano)
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Checkout sorgente
         uses: actions/checkout@v4
 
-      - name: Login su GitHub Container Registry
+      - name: Login to container registry
         uses: docker/login-action@v3
         with:
-          registry: ghcr.io
+          registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build e Push Banca.Conti
+      - name: Extract metadata Banca.Conti
+        id: meta_conti
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/banca-conti
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{major}}.{{minor}}.{{patch}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+
+      - name: Build and push Banca.Conti
         uses: docker/build-push-action@v6
         with:
           context: .
           file: microservizi/banca-conti/Banca.Conti.Api/Dockerfile
-          push: true
           build-args: |
             NUGET_USER=${{ github.actor }}
-            NUGET_TOKEN=${{ secrets.GITHUB_TOKEN }}
-          tags: ghcr.io/${{ github.repository_owner }}/banca-conti:latest
+            NUGET_TOKEN=${{ secrets.NUGET_TOKEN }}
+          push: true
+          tags: ${{ steps.meta_conti.outputs.tags }}
+          labels: ${{ steps.meta_conti.outputs.labels }}
 
-      - name: Build e Push Banca.Transazioni
+      - name: Extract metadata Banca.Transazioni
+        id: meta_transazioni
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/banca-transazioni
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{major}}.{{minor}}.{{patch}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+
+      - name: Build and push Banca.Transazioni
         uses: docker/build-push-action@v6
         with:
           context: .
           file: microservizi/banca-transazioni/Banca.Transazioni.Api/Dockerfile
-          push: true
           build-args: |
             NUGET_USER=${{ github.actor }}
-            NUGET_TOKEN=${{ secrets.GITHUB_TOKEN }}
-          tags: ghcr.io/${{ github.repository_owner }}/banca-transazioni:latest
+            NUGET_TOKEN=${{ secrets.NUGET_TOKEN }}
+          push: true
+          tags: ${{ steps.meta_transazioni.outputs.tags }}
+          labels: ${{ steps.meta_transazioni.outputs.labels }}
